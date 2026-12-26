@@ -1,3 +1,35 @@
+# Strike Zone
+
+A Laravel 12 news site with public articles, categories and search. Registered users can access a profile. The admin area manages posts and categories.
+
+## Local setup
+
+Use PHP 8.2 or later with SQLite, Composer and Node.js. In a fresh clone, install dependencies and generate a local application key.
+
+```sh
+composer install
+php -r "if (!file_exists('.env')) copy('.env.example', '.env');"
+php artisan key:generate
+php -r "if (!file_exists('database/database.sqlite')) touch('database/database.sqlite');"
+```
+
+Set `DB_CONNECTION=sqlite` in the local environment. Remove any explicit DB_DATABASE setting to use the default local file. Check the connection before migrating. Then run
+
+```sh
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
+
+Open the URL printed by Artisan. For uploaded media, configure the public disk and run `php artisan storage:link` once if the link is missing.
+
+## Verification
+
+Run `php artisan test` with an isolated test environment. PHPUnit uses an in-memory SQLite database. The feature suite covers an empty home page, guest access and the administrator role boundary. It uses test factories only. The tests do not cover deployment or an entire publishing workflow.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
